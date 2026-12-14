@@ -1,0 +1,14 @@
+{
+  "name": "duckne-www",
+  "private": true,
+  "description": "www.duckne.com: the legal pages the duckne app and the stores link to. Plain HTML, no build.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "check": "node scripts/check.mjs",
+    "capture": "node scripts/capture.mjs"
+  }
+}

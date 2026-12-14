@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 202" width="220" height="202">
+  <!-- Duckne DuckMascot wave pose + graduation cap (from @duckne/miniapp-sdk) -->
+  <ellipse cx="110" cy="184" rx="58" ry="9" fill="#1B4E68" opacity="0.14"/>
+  <ellipse cx="82" cy="180" rx="16" ry="6" fill="#F28C28"/>
+  <ellipse cx="136" cy="180" rx="16" ry="6" fill="#F28C28"/>
+  <path d="M48 134 C48 106 76 88 110 88 C146 88 170 108 170 134 C170 160 144 178 108 178 C72 178 48 160 48 134 Z" fill="#FFD91F"/>
+  <path d="M62 148 C76 164 96 170 116 168 C92 176 62 166 58 150 Z" fill="#F2B705" opacity="0.55"/>
+  <path d="M58 116 Q38 132 50 148 Q68 150 74 128 Q68 114 58 116 Z" fill="#FFD91F" stroke="#F2B705" stroke-width="3" stroke-linejoin="round"/>
+  <g transform="rotate(-14 158 108)">
+    <path d="M150 116 Q188 92 184 66 Q182 50 166 58 Q146 72 144 100 Q144 114 150 116 Z" fill="#FFD91F" stroke="#F2B705" stroke-width="3" stroke-linejoin="round"/>
+  </g>
+  <circle cx="109" cy="74" r="49" fill="#FFD91F"/>
+  <ellipse cx="86" cy="58" rx="18" ry="12" fill="#FFE95C" opacity="0.7"/>
+  <path d="M72 44 Q109 26 146 44 L140 24 Q109 12 78 24 Z" fill="#252B36"/>
+  <polygon points="34,26 109,6 186,26 111,48" fill="#252B36"/>
+  <path d="M174 26 V50" stroke="#252B36" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="174" cy="54" r="5" fill="#252B36"/>
+  <polygon points="168,58 180,58 177,74 171,74" fill="#252B36"/>
+  <ellipse cx="66" cy="92" rx="9" ry="6" fill="#FF9D76" opacity="0.75"/>
+  <ellipse cx="152" cy="92" rx="9" ry="6" fill="#FF9D76" opacity="0.75"/>
+  <ellipse cx="84" cy="72" rx="11" ry="14" fill="#252B36"/>
+  <ellipse cx="134" cy="72" rx="11" ry="14" fill="#252B36"/>
+  <circle cx="88" cy="66" r="5" fill="#FFFFFF"/>
+  <circle cx="138" cy="66" r="5" fill="#FFFFFF"/>
+  <circle cx="81" cy="80" r="2.6" fill="#FFFFFF"/>
+  <circle cx="131" cy="80" r="2.6" fill="#FFFFFF"/>
+  <path d="M79 91 C88 79 130 79 139 91 C133 103 122 108 109 108 C96 108 85 103 79 91 Z" fill="#F28C28"/>
+  <path d="M88 88 C96 83 122 83 130 88 C121 86 97 86 88 88 Z" fill="#FFB35C" opacity="0.9"/>
+  <path d="M97 106 Q109 115 121 106 Q114 109 109 109 Q104 109 97 106 Z" fill="#D96F12" opacity="0.85"/>
+</svg>
