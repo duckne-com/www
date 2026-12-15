@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>duckne · Learn a little every day with Duckne the duck</title>
-  <meta name="description" content="duckne is a free learning app: courses for grade 1 to 12 of the Vietnamese general education programme, audiobooks and life skills, in small steps. Start learning without an account.">
+  <meta name="description" content="A free learning app for grades 1–12: courses, audiobooks and life skills in small steps. Open the app and start, no account needed.">
   <link rel="canonical" href="https://www.duckne.com/en/">
   <link rel="alternate" hreflang="vi" href="https://www.duckne.com/">
   <link rel="alternate" hreflang="en" href="https://www.duckne.com/en/">
@@ -13,10 +13,36 @@
   <meta property="og:title" content="duckne · Learn a little every day">
   <meta property="og:description" content="Free courses, audiobooks and skills for students and learners of all ages.">
   <meta property="og:url" content="https://www.duckne.com/en/">
+  <meta property="og:image" content="https://www.duckne.com/assets/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="627">
+  <meta property="og:image:alt" content="Duckne the duck in a graduation cap next to the duckne wordmark">
+  <meta property="og:site_name" content="duckne">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="vi_VN">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="duckne · Learn a little every day">
+  <meta name="twitter:description" content="Free courses, audiobooks and skills for students and learners of all ages.">
+  <meta name="twitter:image" content="https://www.duckne.com/assets/og-cover.png">
   <meta name="theme-color" content="#ec9026">
-  <link rel="icon" href="/assets/favicon.png">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <link rel="preload" href="/assets/fonts/Nunito_800ExtraBold.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="/assets/site.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@graph":[
+    {"@type":"Organization","@id":"https://www.duckne.com/#org","name":"duckne","url":"https://www.duckne.com/","logo":"https://www.duckne.com/assets/favicon.png","email":"support@duckne.com"},
+    {"@type":"WebSite","@id":"https://www.duckne.com/#website","url":"https://www.duckne.com/en/","name":"duckne","inLanguage":"en","publisher":{"@id":"https://www.duckne.com/#org"}},
+    {"@type":"FAQPage","mainEntity":[
+      {"@type":"Question","name":"Does duckne cost anything?","acceptedAnswer":{"@type":"Answer","text":"No. Every course and audiobook in duckne is free today."}},
+      {"@type":"Question","name":"Do I need an account?","acceptedAnswer":{"@type":"Answer","text":"No. Open the app and learn as a guest. To keep your progress when you change phones, sign in with your Google account."}},
+      {"@type":"Question","name":"Who is duckne for?","acceptedAnswer":{"@type":"Answer","text":"Students from grade 1 to 12 following the Vietnamese general education programme, and learners of any age with audiobooks, life skills and career courses. Young children should learn with a parent."}},
+      {"@type":"Question","name":"Which devices does it run on?","acceptedAnswer":{"@type":"Answer","text":"duckne is coming soon to Google Play for Android phones and tablets. iPhone and iPad will follow."}},
+      {"@type":"Question","name":"How do I delete my data?","acceptedAnswer":{"@type":"Answer","text":"In the app, go to Profile → Delete account, or follow the account deletion guide on duckne.com. You can also email support@duckne.com."}}
+    ]}
+  ]}
+  </script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -32,7 +58,16 @@
         <a href="/" hreflang="vi" lang="vi">VI</a>
         <a href="/en/" hreflang="en" aria-current="true">EN</a>
       </nav>
-      <a class="btn btn-primary btn-small" href="#download">Get the app</a>
+      <a class="btn btn-primary btn-small top-cta" href="#download">Get the app</a>
+      <details class="nav-toggle">
+        <summary aria-label="Open menu"><span></span></summary>
+        <div class="menu-panel" onclick="this.closest('details').removeAttribute('open')">
+          <a href="#features">Features</a>
+          <a href="#parents">Parents</a>
+          <a href="#faq">FAQ</a>
+          <a class="btn btn-primary" href="#download">Get the app</a>
+        </div>
+      </details>
     </div>
   </header>
 
@@ -161,13 +196,13 @@
           <div>
             <span class="eyebrow">👪 For parents</span>
             <h2>A safe place for your child to learn</h2>
-            <p>duckne only collects what the app needs to run and to keep learning progress. Read the full <a href="/privacy-policy#en">Privacy Policy</a>.</p>
+            <p>duckne only collects what the app needs to run and to keep learning progress. Read the full <a href="/privacy-policy/#en">Privacy Policy</a>.</p>
           </div>
           <div class="grid-cards">
             <div class="card"><span class="icon">🚫</span><h3>No third-party ads</h3><p>No ad networks inside the app.</p></div>
             <div class="card"><span class="icon" style="--tint: color-mix(in srgb, var(--teal) 30%, transparent)">🔒</span><h3>No selling data</h3><p>No tracking across other apps.</p></div>
             <div class="card"><span class="icon" style="--tint: var(--yellow-soft)">🐥</span><h3>No account needed</h3><p>Learn as a guest, no email asked.</p></div>
-            <div class="card"><span class="icon" style="--tint: color-mix(in srgb, var(--pink) 30%, transparent)">🗑️</span><h3>Delete any time</h3><p>Delete the account inside the app. <a href="/account-deletion#en">How</a></p></div>
+            <div class="card"><span class="icon" style="--tint: color-mix(in srgb, var(--pink) 30%, transparent)">🗑️</span><h3>Delete any time</h3><p>Delete the account inside the app. <a href="/account-deletion/#en">How</a></p></div>
           </div>
         </div>
       </div>
@@ -198,7 +233,7 @@
           </details>
           <details>
             <summary>How do I delete my data?</summary>
-            <div><p>In the app, go to Profile → Delete account, or follow the <a href="/account-deletion#en">account deletion guide</a>. You can also email <a href="mailto:support@duckne.com">support@duckne.com</a>.</p></div>
+            <div><p>In the app, go to Profile → Delete account, or follow the <a href="/account-deletion/#en">account deletion guide</a>. You can also email <a href="mailto:support@duckne.com">support@duckne.com</a>.</p></div>
           </details>
         </div>
       </div>
@@ -240,9 +275,9 @@
       <nav aria-labelledby="f-legal">
         <h2 id="f-legal">Legal</h2>
         <ul>
-          <li><a href="/privacy-policy#en">Privacy Policy</a></li>
-          <li><a href="/terms#en">Terms of Use</a></li>
-          <li><a href="/account-deletion#en">Delete your account</a></li>
+          <li><a href="/privacy-policy/#en">Privacy Policy</a></li>
+          <li><a href="/terms/#en">Terms of Use</a></li>
+          <li><a href="/account-deletion/#en">Delete your account</a></li>
         </ul>
       </nav>
       <small>© 2026 duckne</small>

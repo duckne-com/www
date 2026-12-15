@@ -5,7 +5,7 @@
  *   npm run check
  *
  * - every page has lang, charset, viewport and a title; every page but 404 a canonical URL on the
- *   CNAME's host;
+ *   CNAME's host, with a trailing slash;
  * - every internal link and asset (href / src starting with "/" or "#") exists, including the
  *   #fragment it points at;
  * - the legal pages have a Vietnamese and an English version (<article id="vi" lang="vi">,
@@ -53,6 +53,7 @@ for (const file of pages) {
     const canonical = /<link rel="canonical" href="([^"]+)">/.exec(html)?.[1];
     if (!canonical) report(rel, 'no canonical link');
     else if (new URL(canonical).host !== host) report(rel, `canonical ${canonical} is not on ${host} (CNAME)`);
+    else if (!canonical.endsWith('/')) report(rel, `canonical ${canonical} should end with / (GitHub Pages 301s the other form)`);
   }
 
   for (const [, attr, value] of html.matchAll(/\s(href|src)="([^"]*)"/g)) {
@@ -69,6 +70,10 @@ for (const file of pages) {
       if (!targetFile) {
         report(rel, `${attr}="${value}" points to nothing`);
         continue;
+      }
+      const pathOnly = target.split('#')[0];
+      if (pathOnly !== '/' && !pathOnly.endsWith('/') && !path.extname(pathOnly) && targetFile.endsWith(`${path.sep}index.html`)) {
+        report(rel, `${attr}="${value}" should use the trailing-slash URL (${pathOnly}/)`);
       }
     }
     if (fragment && targetFile.endsWith('.html')) {
@@ -94,6 +99,14 @@ for (const rel of LEGAL_PAGES) {
     const [a, b] = [count(vi, re), count(en, re)];
     if (a !== b) report(rel, `Vietnamese has ${a} <${tag}>, English ${b}: keep the two versions in step`);
   }
+}
+
+for (const rel of ['sitemap.xml', 'robots.txt', 'favicon.ico', 'assets/og-cover.png', 'assets/apple-touch-icon.png']) {
+  if (!existsSync(path.join(root, rel))) report(rel, 'is missing');
+}
+const robots = existsSync(path.join(root, 'robots.txt')) ? readFileSync(path.join(root, 'robots.txt'), 'utf8') : '';
+if (robots && !robots.includes(`Sitemap: https://${host}/sitemap.xml`)) {
+  report('robots.txt', `must declare Sitemap: https://${host}/sitemap.xml`);
 }
 
 // The URLs the app links to (mobile-shell config-prod.yaml, features.legal) must exist here.
