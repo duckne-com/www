@@ -6,9 +6,9 @@ The public website: the landing page, and the legal pages the app and the stores
 | --- | --- | --- |
 | `/` | `site/index.html` | landing page in Vietnamese; store listings (website) |
 | `/en/` | `site/en/index.html` | landing page in English |
-| `/privacy-policy` | `site/privacy-policy/index.html` | app Profile and sign-in, Play Console (store listing, Data safety), App Store Connect |
-| `/terms` | `site/terms/index.html` | app Profile and sign-in |
-| `/account-deletion` | `site/account-deletion/index.html` | app Profile, Play Console (Data safety → account deletion URL) |
+| `/privacy-policy/` | `site/privacy-policy/index.html` | app Profile and sign-in, Play Console (store listing, Data safety), App Store Connect |
+| `/terms/` | `site/terms/index.html` | app Profile and sign-in |
+| `/account-deletion/` | `site/account-deletion/index.html` | app Profile, Play Console (Data safety → account deletion URL) |
 
 The app reads these URLs from `features.legal` in `mobile-shell/config/config-<env>.yaml`.
 
@@ -45,10 +45,10 @@ npm run capture  # retake the app screenshots (needs the mobile shell's web buil
 | `site/assets/fonts/` | Nunito and Fredoka, the app's fonts, served from this site (no Google Fonts request, so nothing to declare in the privacy policy). SIL Open Font License, copies included. |
 | `scripts/capture.mjs` | Screenshots of the shell in headless Chrome, with seeded learning state |
 | `scripts/dev.mjs`, `scripts/check.mjs` | The dev server and the checks; `scripts/site.mjs` maps a URL to a file as Pages does |
-| `.github/workflows/pages.yml` | CI: `npm run check`, then publish `site/` to Pages from `main` |
+| `.github/workflows/pages.yml` | CI: `npm run check`, then publish `site/` to Pages from the default branch |
 
-Links inside the site start at the root (`/terms`, `/assets/site.css`): `check` refuses relative
-ones.
+Links inside the site start at the root (`/terms/`, `/assets/site.css`): `check` refuses relative
+ones, and directory links must use the trailing slash (Pages 301s `/terms` → `/terms/`).
 
 ## Landing page
 
@@ -106,11 +106,12 @@ needed) or Next.js with `output: 'export'`. Keep the same URLs.
 
 ## Before publishing
 
-- [ ] **Account deletion must really delete everything the page lists.** Today `DeleteUser`
-      (`internal/auth/service.go`) removes `learning_events` and the `users` row, but not
-      `analytics.user_active_days`, which has no foreign key to `users`. Add
-      `DELETE FROM analytics.user_active_days WHERE user_id = $1` to that transaction, so the
-      pages are true.
+- [x] Account deletion deletes everything the page lists: `DeleteUser`
+      (`services/monolith_elearning/internal/auth/service.go`) removes the account, the guests
+      merged into it, their learning events and `analytics.user_active_days`; every other table
+      cascades. Blackbox test `TestDeleteAccountLeavesNothing`. The app also wipes its local
+      learning data (`mobile-shell/src/auth/localData.ts`). Email requests: delete the account
+      from the admin portal (Users → Delete), which runs the same function and is audited.
 - [ ] Add the operator's legal name (company or individual) and a postal address under
       "Contact" in the privacy policy. Google Play shows the developer's address for apps
       with a paid developer account; keep the two the same.
@@ -127,22 +128,28 @@ This folder is its own git repository, and GitHub Pages serves only GitHub repos
 
 1. Create an empty public repository on GitHub, for example `duckne/www`. GitHub Pages on a
    private repository needs a paid plan.
-2. Push this folder to it:
+2. Push this repository to it:
 
    ```bash
    git remote add origin git@github.com:duckne/www.git
-   git push -u origin develop:main
+   git push -u origin develop
    ```
 
-   The workflow publishes `main` (Pages only deploys from the default branch). Work on
-   `develop` and push it to `main` when it is ready. Alternatively, rename the branch with
-   `git branch -M main`.
-
-3. In the GitHub repository go to **Settings → Pages → Build and deployment → Source:
-   GitHub Actions**. The workflow `.github/workflows/pages.yml` publishes on every push to
-   `main`, after `npm run check` passes.
-4. **Settings → Pages → Custom domain:** `www.duckne.com` (`site/CNAME` sets it too).
-   Turn on **Enforce HTTPS** once the certificate is issued.
+   `develop` becomes the default branch of an empty repository. The workflow publishes from
+   whichever branch is the default (**Settings → General → Default branch**); pushes to other
+   branches and pull requests are only checked.
+3. **Settings → Pages → Build and deployment → Source: GitHub Actions.** Not "Deploy from a
+   branch": that mode serves only the repository root or `/docs`, while the workflow
+   (`.github/workflows/pages.yml`) runs `npm run check` and uploads `site/` itself. After
+   choosing it, push again or open **Actions → Deploy website → Run workflow**.
+4. **Settings → Pages → Custom domain:** `www.duckne.com`, then Save. Set it here: with the
+   GitHub Actions source, Pages ignores `site/CNAME` (kept as a record of the domain). Until the
+   domain works, `https://<owner>.github.io/www/` shows the pages without styles: every path in
+   the site starts at the root (`/assets/site.css`), which on that address is outside `/www/`.
+   Turn on **Enforce HTTPS** once the certificate is issued. In Cloudflare (if the zone is
+   proxied), SSL/TLS → Edge Certificates → **Always Use HTTPS**, so `http://www.duckne.com`
+   301s to `https://www.duckne.com/` in one hop. Apex `http://duckne.com` should also land on
+   that HTTPS www URL.
 5. DNS at the provider for duckne.com:
 
    | Name | Type | Value |
@@ -156,7 +163,11 @@ This folder is its own git repository, and GitHub Pages serves only GitHub repos
 7. Check every page loads over HTTPS without a sign-in:
 
    ```bash
-   for p in / /privacy-policy /terms /account-deletion; do curl -s -o /dev/null -w "%{http_code} $p\n" https://www.duckne.com$p; done
+   for p in / /en/ /privacy-policy/ /terms/ /account-deletion/ /sitemap.xml /robots.txt /favicon.ico; do curl -sI -o /dev/null -w "%{http_code} $p\n" https://www.duckne.com$p; done
    ```
 
-   Each should print 200 (a 301 to the trailing-slash form is also fine).
+   Each should print 200. After a deploy, paste a page URL into
+   [LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/) so it refreshes `og:image`.
+   Optional: a Cloudflare Cache Rule for `/assets/*` with a long Edge/Browser TTL (files under
+   `assets/` are hashed by name when you replace them, or you change the filename). Submit
+   `https://www.duckne.com/sitemap.xml` in Google Search Console.

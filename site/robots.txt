@@ -1,0 +1,17 @@
+# If Cloudflare also serves a robots.txt, keep this Sitemap line there too.
+User-agent: *
+Allow: /
+
+# Training crawlers: the public site is for learners, not for model training.
+User-agent: GPTBot
+Disallow: /
+User-agent: Google-Extended
+Disallow: /
+User-agent: CCBot
+Disallow: /
+User-agent: anthropic-ai
+Disallow: /
+User-agent: ClaudeBot
+Disallow: /
+
+Sitemap: https://www.duckne.com/sitemap.xml

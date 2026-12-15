@@ -1,5 +1,7 @@
-# Checks site/ and publishes it to GitHub Pages on every push to main; pull requests are checked
-# only. Repository Settings → Pages → Source: GitHub Actions (README "Hosting").
+# Checks site/ on every push and pull request, and publishes site/ to GitHub Pages from the
+# repository's default branch (develop or main). Repository Settings → Pages → Build and
+# deployment → Source: GitHub Actions, not "Deploy from a branch" (README "Hosting").
+# Run it by hand from the Actions tab with "Run workflow".
 name: Deploy website
 
 on:
@@ -29,7 +31,8 @@ jobs:
 
   deploy:
     needs: check
-    if: github.event_name != 'pull_request'
+    # Only the default branch: the github-pages environment refuses other branches anyway.
+    if: github.event_name != 'pull_request' && github.ref_name == github.event.repository.default_branch
     runs-on: ubuntu-latest
     environment:
       name: github-pages

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://www.duckne.com/</loc>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://www.duckne.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.duckne.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.duckne.com/"/>
+  </url>
+  <url>
+    <loc>https://www.duckne.com/en/</loc>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://www.duckne.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.duckne.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.duckne.com/"/>
+  </url>
+  <url>
+    <loc>https://www.duckne.com/privacy-policy/</loc>
+  </url>
+  <url>
+    <loc>https://www.duckne.com/terms/</loc>
+  </url>
+  <url>
+    <loc>https://www.duckne.com/account-deletion/</loc>
+  </url>
+</urlset>

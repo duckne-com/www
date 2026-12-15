@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>duckne · Học vui mỗi ngày cùng vịt Duckne</title>
-  <meta name="description" content="duckne là ứng dụng học tập miễn phí: khóa học theo chương trình phổ thông từ lớp 1 đến lớp 12, sách nói và kỹ năng, chia thành từng bước nhỏ. Học ngay, không cần tài khoản.">
+  <meta name="description" content="Ứng dụng học tập miễn phí cho học sinh lớp 1–12: khóa học, sách nói và kỹ năng từng bước nhỏ. Học ngay, không cần tài khoản.">
   <link rel="canonical" href="https://www.duckne.com/">
   <link rel="alternate" hreflang="vi" href="https://www.duckne.com/">
   <link rel="alternate" hreflang="en" href="https://www.duckne.com/en/">
@@ -13,10 +13,36 @@
   <meta property="og:title" content="duckne · Học vui mỗi ngày">
   <meta property="og:description" content="Khóa học, sách nói và kỹ năng miễn phí cho học sinh và người học mọi lứa tuổi.">
   <meta property="og:url" content="https://www.duckne.com/">
+  <meta property="og:image" content="https://www.duckne.com/assets/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="627">
+  <meta property="og:image:alt" content="Vịt Duckne đội mũ tốt nghiệp bên cạnh chữ duckne">
+  <meta property="og:site_name" content="duckne">
+  <meta property="og:locale" content="vi_VN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="duckne · Học vui mỗi ngày">
+  <meta name="twitter:description" content="Khóa học, sách nói và kỹ năng miễn phí cho học sinh và người học mọi lứa tuổi.">
+  <meta name="twitter:image" content="https://www.duckne.com/assets/og-cover.png">
   <meta name="theme-color" content="#ec9026">
-  <link rel="icon" href="/assets/favicon.png">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <link rel="preload" href="/assets/fonts/Nunito_800ExtraBold.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="/assets/site.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@graph":[
+    {"@type":"Organization","@id":"https://www.duckne.com/#org","name":"duckne","url":"https://www.duckne.com/","logo":"https://www.duckne.com/assets/favicon.png","email":"support@duckne.com"},
+    {"@type":"WebSite","@id":"https://www.duckne.com/#website","url":"https://www.duckne.com/","name":"duckne","inLanguage":"vi","publisher":{"@id":"https://www.duckne.com/#org"}},
+    {"@type":"FAQPage","mainEntity":[
+      {"@type":"Question","name":"duckne có mất phí không?","acceptedAnswer":{"@type":"Answer","text":"Không. Hiện tại mọi khóa học và sách nói trong duckne đều miễn phí."}},
+      {"@type":"Question","name":"Có cần tạo tài khoản không?","acceptedAnswer":{"@type":"Answer","text":"Không cần. Bạn mở ứng dụng là học được ngay với tư cách khách. Khi muốn giữ tiến độ lúc đổi điện thoại, hãy đăng nhập bằng tài khoản Google."}},
+      {"@type":"Question","name":"duckne dành cho lứa tuổi nào?","acceptedAnswer":{"@type":"Answer","text":"Cho học sinh từ lớp 1 đến lớp 12 theo chương trình phổ thông, và cho người học mọi lứa tuổi với sách nói, kỹ năng sống và khóa học nghề nghiệp. Trẻ nhỏ nên học cùng cha mẹ."}},
+      {"@type":"Question","name":"Dùng được trên thiết bị nào?","acceptedAnswer":{"@type":"Answer","text":"duckne sắp có trên Google Play cho điện thoại và máy tính bảng Android. Phiên bản iPhone và iPad sẽ ra mắt sau."}},
+      {"@type":"Question","name":"Làm sao xoá dữ liệu của tôi?","acceptedAnswer":{"@type":"Answer","text":"Vào Cá nhân → Xoá tài khoản trong ứng dụng, hoặc làm theo hướng dẫn xoá tài khoản trên duckne.com. Bạn cũng có thể gửi email tới support@duckne.com."}}
+    ]}
+  ]}
+  </script>
 </head>
 <body>
   <a class="skip" href="#main">Bỏ qua, tới nội dung</a>
@@ -32,7 +58,16 @@
         <a href="/" hreflang="vi" aria-current="true">VI</a>
         <a href="/en/" hreflang="en" lang="en">EN</a>
       </nav>
-      <a class="btn btn-primary btn-small" href="#download">Tải ứng dụng</a>
+      <a class="btn btn-primary btn-small top-cta" href="#download">Tải ứng dụng</a>
+      <details class="nav-toggle">
+        <summary aria-label="Mở menu"><span></span></summary>
+        <div class="menu-panel" onclick="this.closest('details').removeAttribute('open')">
+          <a href="#features">Tính năng</a>
+          <a href="#parents">Phụ huynh</a>
+          <a href="#faq">Câu hỏi</a>
+          <a class="btn btn-primary" href="#download">Tải ứng dụng</a>
+        </div>
+      </details>
     </div>
   </header>
 
@@ -161,13 +196,13 @@
           <div>
             <span class="eyebrow">👪 Dành cho phụ huynh</span>
             <h2>Một nơi học an toàn cho con</h2>
-            <p>duckne chỉ thu thập những gì cần để ứng dụng chạy và lưu tiến độ học. Đọc đầy đủ trong <a href="/privacy-policy">Chính sách quyền riêng tư</a>.</p>
+            <p>duckne chỉ thu thập những gì cần để ứng dụng chạy và lưu tiến độ học. Đọc đầy đủ trong <a href="/privacy-policy/">Chính sách quyền riêng tư</a>.</p>
           </div>
           <div class="grid-cards">
             <div class="card"><span class="icon">🚫</span><h3>Không quảng cáo bên thứ ba</h3><p>Không có mạng quảng cáo nào trong ứng dụng.</p></div>
             <div class="card"><span class="icon" style="--tint: color-mix(in srgb, var(--teal) 30%, transparent)">🔒</span><h3>Không bán dữ liệu</h3><p>Không theo dõi con qua các ứng dụng khác.</p></div>
             <div class="card"><span class="icon" style="--tint: var(--yellow-soft)">🐥</span><h3>Không cần tài khoản</h3><p>Học ngay với tư cách khách, không cần email.</p></div>
-            <div class="card"><span class="icon" style="--tint: color-mix(in srgb, var(--pink) 30%, transparent)">🗑️</span><h3>Xoá bất cứ lúc nào</h3><p>Xoá tài khoản ngay trong ứng dụng. <a href="/account-deletion">Cách xoá</a></p></div>
+            <div class="card"><span class="icon" style="--tint: color-mix(in srgb, var(--pink) 30%, transparent)">🗑️</span><h3>Xoá bất cứ lúc nào</h3><p>Xoá tài khoản ngay trong ứng dụng. <a href="/account-deletion/">Cách xoá</a></p></div>
           </div>
         </div>
       </div>
@@ -198,7 +233,7 @@
           </details>
           <details>
             <summary>Làm sao xoá dữ liệu của tôi?</summary>
-            <div><p>Vào Cá nhân → Xoá tài khoản trong ứng dụng, hoặc làm theo <a href="/account-deletion">hướng dẫn xoá tài khoản</a>. Bạn cũng có thể gửi email tới <a href="mailto:support@duckne.com">support@duckne.com</a>.</p></div>
+            <div><p>Vào Cá nhân → Xoá tài khoản trong ứng dụng, hoặc làm theo <a href="/account-deletion/">hướng dẫn xoá tài khoản</a>. Bạn cũng có thể gửi email tới <a href="mailto:support@duckne.com">support@duckne.com</a>.</p></div>
           </details>
         </div>
       </div>
@@ -240,9 +275,9 @@
       <nav aria-labelledby="f-legal">
         <h2 id="f-legal">Pháp lý</h2>
         <ul>
-          <li><a href="/privacy-policy">Chính sách quyền riêng tư</a></li>
-          <li><a href="/terms">Điều khoản sử dụng</a></li>
-          <li><a href="/account-deletion">Xoá tài khoản</a></li>
+          <li><a href="/privacy-policy/">Chính sách quyền riêng tư</a></li>
+          <li><a href="/terms/">Điều khoản sử dụng</a></li>
+          <li><a href="/account-deletion/">Xoá tài khoản</a></li>
         </ul>
       </nav>
       <small>© 2026 duckne</small>
